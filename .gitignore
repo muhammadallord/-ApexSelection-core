@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+node_modules/
+*.log
+.DS_Store
+.playwright-mcp/
+bia601-*.png

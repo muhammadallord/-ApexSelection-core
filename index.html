@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>تحسين التوصيات بالخوارزميات الجينية</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">BIA601 - Intelligent Algorithms S25</p>
+        <h1>تحسين توصيات متجر إلكتروني باستخدام خوارزمية جينية</h1>
+      </div>
+      <div class="deadline">تسليم قبل 2026-05-05</div>
+    </header>
+
+    <main class="shell">
+      <aside class="controls" aria-label="إعدادات التوصية">
+        <section class="panel">
+          <h2>الإعدادات</h2>
+          <label>
+            المستخدم
+            <select id="userSelect"></select>
+          </label>
+          <label>
+            عدد التوصيات
+            <input id="recommendationCount" type="number" min="3" max="12" value="8" />
+          </label>
+          <label>
+            حجم المجتمع
+            <input id="populationSize" type="range" min="20" max="100" step="10" value="60" />
+            <span id="populationValue" class="range-value">60</span>
+          </label>
+          <label>
+            عدد الأجيال
+            <input id="generationCount" type="range" min="10" max="120" step="10" value="60" />
+            <span id="generationValue" class="range-value">60</span>
+          </label>
+          <label>
+            احتمال الطفرة
+            <input id="mutationRate" type="range" min="1" max="35" step="1" value="12" />
+            <span id="mutationValue" class="range-value">12%</span>
+          </label>
+          <button id="runButton" type="button">تشغيل التحسين</button>
+        </section>
+
+        <section class="panel compact">
+          <h2>ملف المستخدم</h2>
+          <dl id="userProfile"></dl>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <section class="metrics" aria-label="ملخص البيانات">
+          <div>
+            <span id="usersMetric">0</span>
+            <p>مستخدم</p>
+          </div>
+          <div>
+            <span id="productsMetric">0</span>
+            <p>منتج</p>
+          </div>
+          <div>
+            <span id="eventsMetric">0</span>
+            <p>تفاعل</p>
+          </div>
+          <div>
+            <span id="fitnessMetric">0.00</span>
+            <p>أفضل ملاءمة</p>
+          </div>
+        </section>
+
+        <section class="grid">
+          <article class="panel recommendations">
+            <div class="section-title">
+              <div>
+                <p class="eyebrow">Genetic Search</p>
+                <h2>أفضل مجموعة توصيات</h2>
+              </div>
+              <span id="runStatus">جاهز</span>
+            </div>
+            <div id="recommendationsList" class="recommendations-list"></div>
+          </article>
+
+          <article class="panel">
+            <div class="section-title">
+              <div>
+                <p class="eyebrow">User Preference</p>
+                <h2>تفضيلات الفئات</h2>
+              </div>
+            </div>
+            <canvas id="categoryCanvas" width="520" height="260"></canvas>
+          </article>
+
+          <article class="panel">
+            <div class="section-title">
+              <div>
+                <p class="eyebrow">Fitness Progress</p>
+                <h2>تطور الحل عبر الأجيال</h2>
+              </div>
+            </div>
+            <canvas id="fitnessCanvas" width="520" height="260"></canvas>
+          </article>
+
+          <article class="panel method">
+            <div class="section-title">
+              <div>
+                <p class="eyebrow">Technique</p>
+                <h2>كيف تم التحسين؟</h2>
+              </div>
+            </div>
+            <p>
+              يمثل كل حل قائمة منتجات مقترحة. تقيس دالة الملاءمة احتمالية اهتمام المستخدم
+              بالمنتجات اعتماداً على التقييمات، المشاهدات، النقرات، الشراء، تنوع الفئات،
+              وتجنب تكرار ما اشتراه المستخدم سابقاً.
+            </p>
+            <ol>
+              <li>توليد مجتمع أولي من قوائم توصية عشوائية موجهة بتفضيلات المستخدم.</li>
+              <li>اختيار الحلول الأعلى ملاءمة باستخدام بطولة صغيرة.</li>
+              <li>إنتاج حلول جديدة عبر التقاطع بين القوائم ثم تطبيق طفرة محدودة.</li>
+              <li>تكرار العملية حتى تتحسن النتيجة ويظهر أفضل ترتيب للمنتجات.</li>
+            </ol>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

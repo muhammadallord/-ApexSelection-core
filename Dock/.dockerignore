@@ -1,0 +1,11 @@
+.git
+.gitignore
+.dockerignore
+data/
+scripts/
+*.docx
+*.md
+.playwright-mcp/
+bia601-*.png
+__pycache__/
+node_modules/
